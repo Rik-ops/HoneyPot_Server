@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>SecureNet — Server Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#080c10;--bg2:#0d1117;--bg3:#161b22;
+  --border:#21262d;--border2:#30363d;
+  --text:#e6edf3;--muted:#8b949e;--dim:#484f58;
+  --green:#3fb950;--green-bg:#0d2119;
+  --blue:#58a6ff;--blue-bg:#0c1d32;
+  --red:#f85149;--red-bg:#2d1117;
+  --amber:#d29922;--amber-bg:#2a1e00;
+  --purple:#bc8cff;--purple-bg:#1e1333;
+  --mono:'IBM Plex Mono',monospace;
+  --sans:'IBM Plex Sans',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;
+  background-image:linear-gradient(rgba(63,185,80,.03) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(63,185,80,.03) 1px,transparent 1px);
+  background-size:40px 40px;pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,rgba(63,185,80,.15),rgba(63,185,80,.4),rgba(63,185,80,.15),transparent);
+  animation:scan 6s linear infinite;pointer-events:none;z-index:1}
+@keyframes scan{from{top:-2px}to{top:100vh}}
+#page{position:relative;z-index:2}
+
+/* ── AUTH CARD CONTAINER ─────────────────────────── */
+#login-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem}
+.auth-outer{width:100%;max-width:440px;position:relative}
+.auth-card{
+  background:var(--bg2);border:1px solid var(--border2);border-radius:14px;
+  padding:36px 34px;
+  animation:fadeUp .45s ease both;
+  transition:max-height .4s ease, opacity .25s ease;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* card mode switching */
+.auth-view{display:none}
+.auth-view.active{display:block}
+
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.brand-icon{width:42px;height:42px;background:var(--green-bg);border:1px solid var(--green);
+  border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.brand-icon svg{width:22px;height:22px}
+.brand-name{font-family:var(--mono);font-size:17px;font-weight:600;color:var(--text)}
+.brand-sub{font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:1px}
+
+.card-title{font-family:var(--mono);font-size:14px;font-weight:600;
+  color:var(--green);margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.card-title span{font-size:10px;color:var(--muted);font-weight:400}
+
+.sys-row{background:var(--bg3);border:1px solid var(--border);border-radius:8px;
+  padding:10px 14px;display:flex;justify-content:space-between;margin-bottom:20px}
+.si-label{font-size:10px;color:var(--muted);font-family:var(--mono)}
+.si-val{font-size:12px;color:var(--green);font-family:var(--mono);font-weight:600;margin-top:2px}
+
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:11px;color:var(--muted);font-family:var(--mono);
+  margin-bottom:5px;letter-spacing:.04em;text-transform:uppercase}
+.fg input{width:100%;padding:10px 14px;background:var(--bg);border:1px solid var(--border2);
+  border-radius:6px;color:var(--text);font-family:var(--mono);font-size:13px;
+  outline:none;transition:border-color .2s}
+.fg input:focus{border-color:var(--green)}
+.fg input.err-field{border-color:var(--red)}
+
+.auth-btn{width:100%;padding:11px;background:var(--green-bg);border:1px solid var(--green);
+  border-radius:7px;color:var(--green);font-family:var(--mono);font-size:13px;font-weight:600;
+  cursor:pointer;letter-spacing:.06em;transition:all .2s;margin-top:6px}
+.auth-btn:hover{background:var(--green);color:var(--bg)}
+.auth-btn:disabled{opacity:.45;cursor:not-allowed}
+
+.lmsg{margin-top:12px;font-size:12px;font-family:var(--mono);text-align:center;min-height:20px;line-height:1.5}
+.lmsg.err{color:var(--red)}.lmsg.ok{color:var(--green)}.lmsg.info{color:var(--amber)}
+
+.divider{height:1px;background:var(--border);margin:18px 0}
+
+.link-row{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.link-row.center{justify-content:center}
+.auth-link{font-family:var(--mono);font-size:11px;color:var(--muted);
+  background:none;border:none;cursor:pointer;padding:0;text-decoration:underline;
+  text-underline-offset:3px;transition:color .15s}
+.auth-link:hover{color:var(--green)}
+.auth-link.small{font-size:10px}
+
+.login-footer{margin-top:18px;padding-top:14px;border-top:1px solid var(--border);
+  font-size:10px;font-family:var(--mono);color:var(--dim);text-align:center;line-height:1.7}
+.cursor{display:inline-block;width:7px;height:13px;background:var(--green);
+  animation:blink 1s step-end infinite;vertical-align:middle;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+
+/* confirm-sent box */
+.sent-box{background:var(--green-bg);border:1px solid var(--green);border-radius:8px;
+  padding:18px 20px;text-align:center;margin-top:8px}
+.sent-icon{font-size:32px;margin-bottom:8px}
+.sent-title{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--green);margin-bottom:6px}
+.sent-text{font-size:12px;color:var(--muted);line-height:1.6}
+
+/* ── DASHBOARD (unchanged styles) ─────────────────── */
+#dash-page{display:none;min-height:100vh}
+.topnav{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 28px;
+  height:56px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+.nav-brand{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--green);flex:1}
+.nav-user{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.nav-role{font-size:10px;padding:2px 9px;border-radius:20px;font-family:var(--mono);font-weight:600;margin-left:6px}
+.nav-role.ADMIN{background:var(--purple-bg);color:var(--purple);border:1px solid var(--purple)}
+.nav-role.USER{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue)}
+.logout-btn{font-family:var(--mono);font-size:11px;padding:5px 14px;background:transparent;
+  border:1px solid var(--border2);border-radius:6px;color:var(--muted);cursor:pointer;transition:all .2s}
+.logout-btn:hover{border-color:var(--red);color:var(--red)}
+.dash-body{padding:28px;max-width:1280px;margin:0 auto}
+
+.tabs{display:flex;gap:4px;margin-bottom:24px;flex-wrap:wrap}
+.tab-btn{padding:7px 18px;font-family:var(--mono);font-size:12px;font-weight:500;
+  background:transparent;border:1px solid var(--border);border-radius:6px;
+  color:var(--muted);cursor:pointer;transition:all .2s}
+.tab-btn.active{border-color:var(--green);color:var(--green);background:var(--green-bg)}
+.tab-btn:hover:not(.active){border-color:var(--border2);color:var(--text)}
+.tab-sec{display:none}.tab-sec.active{display:block}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-bottom:22px}
+.kpi{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px 18px}
+.kpi-label{font-size:10px;color:var(--muted);font-family:var(--mono);letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+.kpi-value{font-size:26px;font-weight:600;font-family:var(--mono);line-height:1}
+.kpi-sub{font-size:10px;color:var(--dim);font-family:var(--mono);margin-top:4px}
+.kpi.green .kpi-value{color:var(--green)}.kpi.blue .kpi-value{color:var(--blue)}
+.kpi.red .kpi-value{color:var(--red)}.kpi.amber .kpi-value{color:var(--amber)}
+.kpi.purple .kpi-value{color:var(--purple)}
+
+.panel{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;margin-bottom:18px}
+.panel-title{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--muted);
+  letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--green);
+  animation:pulse 1.5s ease infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+
+.layer-flow{display:flex;align-items:stretch;margin-bottom:16px;flex-wrap:wrap;gap:0}
+.lbox{flex:1;min-width:150px;background:var(--bg3);border:1px solid var(--border);padding:14px 16px}
+.lbox:first-child{border-radius:8px 0 0 8px}.lbox:last-child{border-radius:0 8px 8px 0}
+.larr{display:flex;align-items:center;padding:0 8px;color:var(--dim);font-size:18px;flex-shrink:0}
+.lbox-num{font-size:10px;font-family:var(--mono);color:var(--dim);margin-bottom:4px}
+.lbox-name{font-size:12px;font-family:var(--mono);font-weight:600;margin-bottom:2px}
+.lbox-port{font-size:10px;font-family:var(--mono);color:var(--muted)}
+.lbox.green .lbox-name{color:var(--green)}.lbox.amber .lbox-name{color:var(--amber)}
+.lbox.red .lbox-name{color:var(--red)}
+
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.bar-label{font-family:var(--mono);font-size:11px;color:var(--muted);width:100px;text-align:right;flex-shrink:0}
+.bar-track{flex:1;height:8px;background:var(--bg3);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;transition:width .7s ease}
+.bf-green{background:var(--green)}.bf-blue{background:var(--blue)}
+.bf-red{background:var(--red)}.bf-amber{background:var(--amber)}.bf-purple{background:var(--purple)}
+.bar-count{font-family:var(--mono);font-size:11px;color:var(--text);width:28px;text-align:right}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+@media(max-width:680px){.two-col{grid-template-columns:1fr}}
+
+.ip-row{display:flex;justify-content:space-between;align-items:center;
+  padding:7px 0;border-bottom:1px solid var(--border)}
+.ip-row:last-child{border-bottom:none}
+.ip-addr{font-family:var(--mono);font-size:12px;color:var(--red)}
+.ip-badge{font-size:10px;padding:2px 8px;background:var(--red-bg);color:var(--red);
+  border-radius:10px;font-family:var(--mono)}
+
+.feed-row{display:flex;align-items:center;gap:8px;padding:6px 0;
+  border-bottom:1px solid var(--border)}
+.feed-row:last-child{border-bottom:none}
+.feed-time{font-family:var(--mono);font-size:10px;color:var(--dim);flex-shrink:0;width:56px}
+.feed-user{font-family:var(--mono);font-size:11px;color:var(--text);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.tag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600;font-family:var(--mono);white-space:nowrap}
+.tag.ADMIN{background:var(--purple-bg);color:var(--purple)}
+.tag.USER{background:var(--blue-bg);color:var(--blue)}
+.tag.ATTACKER{background:var(--red-bg);color:var(--red)}
+.tag.UNKNOWN{background:var(--amber-bg);color:var(--amber)}
+.tag.SUCCESS{background:var(--green-bg);color:var(--green)}
+.tag.FAILED,.tag.HONEYPOT_LOGIN,.tag.SHELL_COMMAND{background:var(--red-bg);color:var(--red)}
+.tag.ATTEMPT{background:var(--amber-bg);color:var(--amber)}
+.tag.BYPASS_ATTEMPT{background:var(--amber-bg);color:var(--amber)}
+.tag.REAL_SERVER{background:var(--blue-bg);color:var(--blue)}
+.tag.FAKE_FIREWALL{background:var(--amber-bg);color:var(--amber)}
+.tag.HONEYPOT_SERVER,.tag.HONEYPOT_SHELL{background:var(--red-bg);color:var(--red)}
+
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:11px}
+th{text-align:left;padding:8px 10px;color:var(--muted);border-bottom:1px solid var(--border2);font-weight:500;white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text);white-space:nowrap}
+tr:hover td{background:var(--bg3)}
+
+.filter-row{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.fbtn{font-family:var(--mono);font-size:10px;padding:4px 12px;border:1px solid var(--border);
+  border-radius:20px;background:transparent;color:var(--muted);cursor:pointer;transition:all .15s}
+.fbtn.active,.fbtn:hover{border-color:var(--green);color:var(--green);background:var(--green-bg)}
+.refresh-btn{float:right;font-family:var(--mono);font-size:11px;padding:5px 14px;
+  background:transparent;border:1px solid var(--border2);border-radius:6px;
+  color:var(--muted);cursor:pointer;margin-bottom:10px}
+.refresh-btn:hover{border-color:var(--green);color:var(--green)}
+
+.user-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;
+  padding:44px;text-align:center;max-width:480px;margin:48px auto}
+.u-icon{font-size:50px;margin-bottom:16px}
+.u-title{font-size:22px;font-weight:600;font-family:var(--mono);color:var(--blue);margin-bottom:8px}
+.u-text{font-size:13px;color:var(--muted);line-height:1.7}
+.u-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.u-cell{background:var(--bg3);border-radius:8px;padding:14px;text-align:left}
+.ul{font-size:10px;color:var(--muted);font-family:var(--mono)}
+.uv{font-size:13px;color:var(--text);font-family:var(--mono);font-weight:500;margin-top:3px}
+</style>
+</head>
+<body>
+<div id="page">
+
+<!-- ═══════════════════════════════════ AUTH CARD ══════════════════════════ -->
+<div id="login-page">
+  <div class="auth-outer">
+    <div class="auth-card" id="auth-card">
+
+      <!-- Brand header (shared) -->
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 22 22" fill="none">
+            <path d="M11 2L19 6V11C19 15.4 16.1 19.5 11 21C5.9 19.5 3 15.4 3 11V6L11 2Z"
+                  stroke="#3fb950" stroke-width="1.5" fill="none"/>
+            <circle cx="11" cy="11" r="3" fill="#3fb950"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">SecureNet<span class="cursor"></span></div>
+          <div class="brand-sub">Server Access Portal v2.4</div>
+        </div>
+      </div>
+
+      <!-- ── VIEW 1: LOGIN ─────────────────────────────────── -->
+      <div class="auth-view active" id="view-login">
+        <div class="sys-row">
+          <div><div class="si-label">STATUS</div><div class="si-val">ONLINE</div></div>
+          <div><div class="si-label">SERVER</div><div class="si-val">SRV-01</div></div>
+          <div><div class="si-label">TIME</div><div class="si-val" id="sys-time">--:--:--</div></div>
+        </div>
+        <div class="fg"><label>Username</label>
+          <input type="text" id="uname" placeholder="enter username" autocomplete="off"/></div>
+        <div class="fg"><label>Password</label>
+          <input type="password" id="upass" placeholder="enter password"/></div>
+        <button class="auth-btn" id="login-btn" onclick="doLogin()">AUTHENTICATE</button>
+        <div class="lmsg" id="lmsg"></div>
+        <div class="link-row" style="margin-top:16px">
+          <button class="auth-link" onclick="showView('forgot')" id="forgot-link">Forgot password?</button>
+          <button class="auth-link" onclick="showView('register')" id="register-link">Create account →</button>
+        </div>
+        <div class="login-footer">
+          Ubuntu Server 22.04 LTS &nbsp;|&nbsp; Kernel 5.15.0-91<br>
+          All access attempts are logged and monitored.<br>
+          Unauthorized access is a criminal offense.
+        </div>
+      </div>
+
+      <!-- ── VIEW 2: CREATE ACCOUNT ────────────────────────── -->
+      <div class="auth-view" id="view-register">
+        <div class="card-title">Create Account <span>— new user registration</span></div>
+        <div class="fg"><label>Username</label>
+          <input type="text" id="reg-user" placeholder="choose a username" autocomplete="off"/></div>
+        <div class="fg"><label>Email Address</label>
+          <input type="email" id="reg-email" placeholder="your@email.com"/></div>
+        <div class="fg"><label>Phone Number</label>
+          <input type="tel" id="reg-phone" placeholder="+1 234 567 8900"/></div>
+        <div class="fg"><label>Password</label>
+          <input type="password" id="reg-pass" placeholder="min. 6 characters"/></div>
+        <div class="fg"><label>Confirm Password</label>
+          <input type="password" id="reg-pass2" placeholder="repeat password"/></div>
+        <button class="auth-btn" id="reg-btn" onclick="doRegister()">CREATE ACCOUNT</button>
+        <div class="lmsg" id="reg-msg"></div>
+        <div class="link-row center" style="margin-top:14px">
+          <button class="auth-link" onclick="showView('login')">← Back to login</button>
+        </div>
+      </div>
+
+      <!-- ── VIEW 3: FORGOT PASSWORD ───────────────────────── -->
+      <div class="auth-view" id="view-forgot">
+        <div class="card-title">Reset Password <span>— enter your registered email</span></div>
+        <div id="forgot-form-wrap">
+          <div class="fg"><label>Email Address</label>
+            <input type="email" id="fp-email" placeholder="your@email.com"/></div>
+          <button class="auth-btn" id="fp-btn" onclick="doForgot()">SEND RESET LINK</button>
+          <div class="lmsg" id="fp-msg"></div>
+        </div>
+        <div id="sent-confirmation" style="display:none">
+          <div class="sent-box">
+            <div class="sent-icon">📧</div>
+            <div class="sent-title">Check Your Inbox!</div>
+            <div class="sent-text">
+              A password reset link has been sent to your email.<br>
+              The link is valid for <strong style="color:var(--green)">15 minutes</strong>.<br>
+              <span style="color:var(--dim);font-size:11px">Don't forget to check spam.</span>
+            </div>
+          </div>
+        </div>
+        <div class="link-row center" style="margin-top:18px">
+          <button class="auth-link" onclick="showView('login')">← Back to login</button>
+        </div>
+      </div>
+
+    </div><!-- /auth-card -->
+  </div>
+</div>
+
+<!-- ═════════════════════════════════ DASHBOARD ═══════════════════════════ -->
+<div id="dash-page">
+  <nav class="topnav">
+    <div class="nav-brand">&#9670; SecureNet</div>
+    <span class="nav-user" id="nav-user">—</span>
+    <span class="nav-role" id="nav-role">—</span>
+    <button class="logout-btn" onclick="doLogout()">LOGOUT</button>
+  </nav>
+  <div class="dash-body">
+
+    <!-- ADMIN PANEL -->
+    <div id="admin-panel">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="swTab('overview')">Overview</button>
+        <button class="tab-btn" onclick="swTab('logs')">Live Logs</button>
+        <button class="tab-btn" onclick="swTab('threats')">Threats</button>
+        <button class="tab-btn" onclick="swTab('blocked')">Blocked IPs</button>
+      </div>
+
+      <div id="tab-overview" class="tab-sec active">
+        <div class="kpi-grid">
+          <div class="kpi green"><div class="kpi-label">Total Sessions</div><div class="kpi-value" id="k-total">—</div><div class="kpi-sub">all layers</div></div>
+          <div class="kpi purple"><div class="kpi-label">Admin Logins</div><div class="kpi-value" id="k-admin">—</div><div class="kpi-sub">authenticated</div></div>
+          <div class="kpi blue"><div class="kpi-label">User Logins</div><div class="kpi-value" id="k-user">—</div><div class="kpi-sub">authenticated</div></div>
+          <div class="kpi red"><div class="kpi-label">Attackers</div><div class="kpi-value" id="k-atk">—</div><div class="kpi-sub">detected</div></div>
+          <div class="kpi amber"><div class="kpi-label">Unknown</div><div class="kpi-value" id="k-unk">—</div><div class="kpi-sub">failed attempts</div></div>
+          <div class="kpi red"><div class="kpi-label">Blocked IPs</div><div class="kpi-value" id="k-blk">—</div><div class="kpi-sub">firewall active</div></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Attacker deception path</div>
+          <div class="layer-flow">
+            <div class="lbox green"><div class="lbox-num">LAYER 1</div><div class="lbox-name">Real Server</div><div class="lbox-port">port 5000 — login page</div></div>
+            <div class="larr">→</div>
+            <div class="lbox amber"><div class="lbox-num">LAYER 2</div><div class="lbox-name">Fake Firewall</div><div class="lbox-port">port 5001 — FortiGate decoy</div></div>
+            <div class="larr">→</div>
+            <div class="lbox red"><div class="lbox-num">LAYER 3</div><div class="lbox-name">Honeypot Shell</div><div class="lbox-port">port 5002 — fake Linux shell</div></div>
+          </div>
+          <div id="bar-chart"></div>
+        </div>
+
+        <div class="two-col">
+          <div class="panel" style="margin-bottom:0">
+            <div class="panel-title">Top attacker IPs</div>
+            <div id="top-ips"><div style="font-size:12px;color:var(--muted);font-family:var(--mono)">No attackers yet.</div></div>
+          </div>
+          <div class="panel" style="margin-bottom:0">
+            <div class="panel-title"><div class="live-dot"></div>Live feed</div>
+            <div id="live-feed"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-logs" class="tab-sec">
+        <button class="refresh-btn" onclick="loadData()">&#8635; Refresh</button>
+        <div class="filter-row">
+          <button class="fbtn active" onclick="flt('ALL',this)">ALL</button>
+          <button class="fbtn" onclick="flt('ADMIN',this)">ADMIN</button>
+          <button class="fbtn" onclick="flt('USER',this)">USER</button>
+          <button class="fbtn" onclick="flt('ATTACKER',this)">ATTACKER</button>
+          <button class="fbtn" onclick="flt('UNKNOWN',this)">UNKNOWN</button>
+          <button class="fbtn" onclick="flt('REAL_SERVER',this)">REAL SERVER</button>
+          <button class="fbtn" onclick="flt('FAKE_FIREWALL',this)">FIREWALL</button>
+          <button class="fbtn" onclick="flt('HONEYPOT',this)">HONEYPOT</button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Timestamp</th><th>IP</th><th>Username</th><th>Classification</th><th>Layer</th><th>Result</th><th>Attempts</th><th>Notes</th></tr></thead>
+            <tbody id="log-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="tab-threats" class="tab-sec">
+        <div class="panel">
+          <div class="panel-title">Attacker sessions across all 3 layers</div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Timestamp</th><th>IP</th><th>Username tried</th><th>Layer reached</th><th>Attempts</th><th>Notes</th></tr></thead>
+              <tbody id="threat-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-blocked" class="tab-sec">
+        <div class="panel">
+          <div class="panel-title">Blocked IPs — virtual firewall</div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>IP Address</th><th>Attempt Count</th><th>Status</th></tr></thead>
+              <tbody id="blocked-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- USER WELCOME PAGE -->
+    <div id="user-panel" style="display:none">
+      <div class="user-card">
+        <div class="u-icon">&#128187;</div>
+        <div class="u-title" id="u-welcome">Ubuntu Phase</div>
+        <div class="u-text">You are authenticated as a legitimate user.<br>Welcome to the secure Ubuntu environment.</div>
+        <div class="u-grid">
+          <div class="u-cell"><div class="ul">USERNAME</div><div class="uv" id="u-name">—</div></div>
+          <div class="u-cell"><div class="ul">ROLE</div><div class="uv" style="color:var(--blue)">USER</div></div>
+          <div class="u-cell"><div class="ul">LOGIN TIME</div><div class="uv" id="u-time">—</div></div>
+          <div class="u-cell"><div class="ul">SYSTEM</div><div class="uv" style="color:var(--green)">UBUNTU 22.04</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div><!-- /page -->
+
+<script>
+// ── clock ─────────────────────────────────────────────────────────────────
+let allLogs = [], timer = null;
+setInterval(()=>{const e=document.getElementById('sys-time');if(e)e.textContent=new Date().toTimeString().slice(0,8);},1000);
+
+// ── view switcher ─────────────────────────────────────────────────────────
+function showView(name){
+  document.querySelectorAll('.auth-view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+name).classList.add('active');
+  // reset forgot confirmation on re-open
+  if(name==='forgot'){
+    document.getElementById('forgot-form-wrap').style.display='block';
+    document.getElementById('sent-confirmation').style.display='none';
+    document.getElementById('fp-msg').textContent='';
+    document.getElementById('fp-email').value='';
+  }
+}
+
+// ── LOGIN ─────────────────────────────────────────────────────────────────
+async function doLogin(){
+  const u=document.getElementById('uname').value.trim();
+  const p=document.getElementById('upass').value.trim();
+  const btn=document.getElementById('login-btn');
+  const msg=document.getElementById('lmsg');
+  if(!u||!p){setMsg(msg,'Username and password required.','err');return;}
+  btn.disabled=true;btn.textContent='AUTHENTICATING...';setMsg(msg,'','');
+  try{
+    const res=await fetch('/api/login',{method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({username:u,password:p})});
+    const data=await res.json();
+    if(data.success){
+      setMsg(msg,'Access granted. Loading portal...','ok');
+      setTimeout(()=>openDash(data.role,data.username),700);
+    } else if(data.redirect){
+      setMsg(msg,'Additional verification required...','info');
+      setTimeout(()=>{window.location.href=data.redirect;},1100);
+    } else {
+      setMsg(msg,'Access denied. Invalid credentials.','err');
+      shake();btn.disabled=false;btn.textContent='AUTHENTICATE';
+    }
+  }catch(e){setMsg(msg,'Server error.','err');btn.disabled=false;btn.textContent='AUTHENTICATE';}
+}
+
+// ── REGISTER ──────────────────────────────────────────────────────────────
+async function doRegister(){
+  const user  = document.getElementById('reg-user').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const phone = document.getElementById('reg-phone').value.trim();
+  const pass  = document.getElementById('reg-pass').value.trim();
+  const pass2 = document.getElementById('reg-pass2').value.trim();
+  const btn   = document.getElementById('reg-btn');
+  const msg   = document.getElementById('reg-msg');
+
+  if(!user||!email||!phone||!pass||!pass2){setMsg(msg,'All fields are required.','err');return;}
+  if(pass!==pass2){setMsg(msg,'Passwords do not match.','err');return;}
+  if(pass.length<6){setMsg(msg,'Password must be at least 6 characters.','err');return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setMsg(msg,'Enter a valid email address.','err');return;}
+
+  btn.disabled=true;btn.textContent='CREATING ACCOUNT...';setMsg(msg,'','');
+  try{
+    const res=await fetch('/api/register',{method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({username:user,email,phone,password:pass})});
+    const data=await res.json();
+    if(data.success){
+      setMsg(msg,data.message,'ok');
+      setTimeout(()=>{
+        showView('login');
+        document.getElementById('uname').value=user;
+        document.getElementById('upass').focus();
+      },1800);
+    } else {
+      setMsg(msg,data.message,'err');
+      btn.disabled=false;btn.textContent='CREATE ACCOUNT';
+    }
+  }catch(e){setMsg(msg,'Server error.','err');btn.disabled=false;btn.textContent='CREATE ACCOUNT';}
+}
+
+// ── FORGOT PASSWORD ───────────────────────────────────────────────────────
+async function doForgot(){
+  const email = document.getElementById('fp-email').value.trim();
+  const btn   = document.getElementById('fp-btn');
+  const msg   = document.getElementById('fp-msg');
+
+  if(!email){setMsg(msg,'Email address is required.','err');return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setMsg(msg,'Enter a valid email address.','err');return;}
+
+  btn.disabled=true;btn.textContent='SENDING...';setMsg(msg,'','');
+  try{
+    const res=await fetch('/api/forgot-password',{method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email})});
+    const data=await res.json();
+    if(data.success){
+      document.getElementById('forgot-form-wrap').style.display='none';
+      document.getElementById('sent-confirmation').style.display='block';
+    } else {
+      setMsg(msg,data.message,'err');
+      btn.disabled=false;btn.textContent='SEND RESET LINK';
+    }
+  }catch(e){setMsg(msg,'Server error.','err');btn.disabled=false;btn.textContent='SEND RESET LINK';}
+}
+
+// ── HELPERS ───────────────────────────────────────────────────────────────
+function setMsg(el,t,c){el.textContent=t;el.className='lmsg '+c;}
+function shake(){
+  const c=document.querySelector('.auth-card');
+  ['-8px','8px','-5px','0'].forEach((x,i)=>setTimeout(()=>c.style.transform=`translateX(${x})`,i*80));
+}
+
+// ── keyboard shortcuts ────────────────────────────────────────────────────
+document.getElementById('upass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+document.getElementById('uname').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('upass').focus();});
+document.getElementById('reg-pass2').addEventListener('keydown',e=>{if(e.key==='Enter')doRegister();});
+document.getElementById('fp-email').addEventListener('keydown',e=>{if(e.key==='Enter')doForgot();});
+
+// ── openDash / logout (unchanged logic) ───────────────────────────────────
+function openDash(role,username){
+  document.getElementById('login-page').style.display='none';
+  if(role==='ADMIN'){
+    document.getElementById('dash-page').style.display='block';
+    document.getElementById('nav-user').textContent=username;
+    document.getElementById('nav-role').textContent=role;
+    document.getElementById('nav-role').className='nav-role '+role;
+    document.getElementById('admin-panel').style.display='block';
+    document.getElementById('user-panel').style.display='none';
+    loadData();timer=setInterval(loadData,8000);
+  } else if(role==='USER'){
+    document.getElementById('dash-page').style.display='block';
+    document.getElementById('nav-user').textContent=username;
+    document.getElementById('nav-role').textContent=role;
+    document.getElementById('nav-role').className='nav-role '+role;
+    document.getElementById('admin-panel').style.display='none';
+    document.getElementById('user-panel').style.display='block';
+    document.getElementById('u-name').textContent=username;
+    document.getElementById('u-time').textContent=new Date().toTimeString().slice(0,8);
+  } else {
+    window.location.href='/portal?direct='+encodeURIComponent(username);
+  }
+}
+
+function doLogout(){
+  clearInterval(timer);
+  document.getElementById('dash-page').style.display='none';
+  document.getElementById('login-page').style.display='flex';
+  document.getElementById('uname').value='';
+  document.getElementById('upass').value='';
+  document.getElementById('login-btn').disabled=false;
+  document.getElementById('login-btn').textContent='AUTHENTICATE';
+  setMsg(document.getElementById('lmsg'),'','');
+}
+
+// ── Dashboard data loading (unchanged) ────────────────────────────────────
+async function loadData(){
+  try{
+    const [d,logs]=await Promise.all([
+      fetch('/api/dashboard').then(r=>r.json()),
+      fetch('/api/logs').then(r=>r.json())
+    ]);
+    allLogs=logs;
+    document.getElementById('k-total').textContent=d.total;
+    document.getElementById('k-admin').textContent=d.admins;
+    document.getElementById('k-user').textContent=d.users;
+    document.getElementById('k-atk').textContent=d.attackers;
+    document.getElementById('k-unk').textContent=d.unknown;
+    document.getElementById('k-blk').textContent=d.blocked;
+    const tot=Math.max(d.total,1);
+    document.getElementById('bar-chart').innerHTML=[
+      {l:'ADMIN',n:d.admins,c:'purple'},{l:'USER',n:d.users,c:'blue'},
+      {l:'ATTACKER',n:d.attackers,c:'red'},{l:'UNKNOWN',n:d.unknown,c:'amber'}
+    ].map(b=>`<div class="bar-row">
+      <div class="bar-label">${b.l}</div>
+      <div class="bar-track"><div class="bar-fill bf-${b.c}" style="width:${Math.round(b.n/tot*100)}%"></div></div>
+      <div class="bar-count">${b.n}</div></div>`).join('');
+    const ti=document.getElementById('top-ips');
+    ti.innerHTML=d.top_ips&&d.top_ips.length
+      ?d.top_ips.map(r=>`<div class="ip-row"><span class="ip-addr">${r.ip}</span><span class="ip-badge">${r.count} attempts</span></div>`).join('')
+      :'<div style="font-size:12px;color:var(--muted);font-family:var(--mono)">No attackers yet.</div>';
+    if(d.recent&&d.recent.length)
+      document.getElementById('live-feed').innerHTML=d.recent.slice(0,10).map(r=>`
+        <div class="feed-row">
+          <span class="feed-time">${r.timestamp.slice(11,19)}</span>
+          <span class="feed-user">${r.username}</span>
+          <span class="tag ${r.classification}">${r.classification}</span>
+        </div>`).join('');
+    renderLogs('ALL');
+    const atk=allLogs.filter(r=>r.classification==='ATTACKER');
+    document.getElementById('threat-tbody').innerHTML=atk.map(r=>`
+      <tr><td>${r.timestamp}</td><td style="color:var(--red)">${r.ip}</td>
+      <td style="color:var(--amber)">${r.username}</td>
+      <td><span class="tag ${r.layer}">${r.layer.replace(/_/g,' ')}</span></td>
+      <td style="text-align:center;color:var(--red)">${r.failed_count}</td>
+      <td style="color:var(--muted);max-width:180px;overflow:hidden;text-overflow:ellipsis">${r.notes||'—'}</td></tr>`
+    ).join('')||'<tr><td colspan="6" style="color:var(--muted);text-align:center;padding:20px">No attackers detected yet</td></tr>';
+    document.getElementById('blocked-tbody').innerHTML=d.top_ips&&d.top_ips.length
+      ?d.top_ips.map(r=>`<tr><td style="color:var(--red);font-family:var(--mono)">${r.ip}</td>
+        <td style="text-align:center;color:var(--muted);font-family:var(--mono)">${r.count}</td>
+        <td><span class="tag ATTACKER">BLOCKED</span></td></tr>`).join('')
+      :'<tr><td colspan="3" style="color:var(--muted);text-align:center;padding:20px">No blocked IPs</td></tr>';
+  }catch(e){console.error(e);}
+}
+
+function renderLogs(filter){
+  let rows=allLogs;
+  if(filter==='REAL_SERVER')rows=allLogs.filter(r=>r.layer==='REAL_SERVER');
+  else if(filter==='FAKE_FIREWALL')rows=allLogs.filter(r=>r.layer==='FAKE_FIREWALL');
+  else if(filter==='HONEYPOT')rows=allLogs.filter(r=>r.layer.startsWith('HONEYPOT'));
+  else if(filter!=='ALL')rows=allLogs.filter(r=>r.classification===filter);
+  document.getElementById('log-tbody').innerHTML=rows.map(r=>`
+    <tr><td>${r.timestamp}</td>
+    <td style="color:var(--muted)">${r.ip}</td>
+    <td style="font-weight:500">${r.username}</td>
+    <td><span class="tag ${r.classification}">${r.classification}</span></td>
+    <td><span class="tag ${r.layer}">${r.layer.replace(/_/g,' ')}</span></td>
+    <td><span class="tag ${r.result}">${r.result}</span></td>
+    <td style="text-align:center;color:${r.failed_count>3?'var(--red)':'var(--muted)'}">${r.failed_count}</td>
+    <td style="color:var(--muted);max-width:160px;overflow:hidden;text-overflow:ellipsis">${r.notes||'—'}</td></tr>`
+  ).join('')||'<tr><td colspan="8" style="color:var(--muted);text-align:center;padding:20px">No records</td></tr>';
+}
+
+function flt(type,btn){
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');renderLogs(type);
+}
+function swTab(name){
+  const names=['overview','logs','threats','blocked'];
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active',names[i]===name));
+  document.querySelectorAll('.tab-sec').forEach(s=>s.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+}
+</script>
+</body>
+</html>

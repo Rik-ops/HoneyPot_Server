@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>SecureNet — Reset Password</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#080c10;--bg2:#0d1117;--bg3:#161b22;
+  --border:#21262d;--border2:#30363d;
+  --text:#e6edf3;--muted:#8b949e;--dim:#484f58;
+  --green:#3fb950;--green-bg:#0d2119;
+  --red:#f85149;--red-bg:#2d1117;
+  --amber:#d29922;
+  --mono:'IBM Plex Mono',monospace;
+  --sans:'IBM Plex Sans',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;
+  display:flex;align-items:center;justify-content:center;padding:2rem;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;
+  background-image:linear-gradient(rgba(63,185,80,.03) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(63,185,80,.03) 1px,transparent 1px);
+  background-size:40px 40px;pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,rgba(63,185,80,.15),rgba(63,185,80,.4),rgba(63,185,80,.15),transparent);
+  animation:scan 6s linear infinite;pointer-events:none;z-index:1}
+@keyframes scan{from{top:-2px}to{top:100vh}}
+
+.card{position:relative;z-index:2;width:100%;max-width:420px;
+  background:var(--bg2);border:1px solid var(--border2);border-radius:14px;
+  padding:36px 34px;animation:fadeUp .45s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.brand-icon{width:42px;height:42px;background:var(--green-bg);border:1px solid var(--green);
+  border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.brand-icon svg{width:22px;height:22px}
+.brand-name{font-family:var(--mono);font-size:17px;font-weight:600;color:var(--text)}
+.brand-sub{font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:1px}
+
+.card-title{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--green);
+  margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.card-title span{font-size:10px;color:var(--muted);font-weight:400}
+
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:11px;color:var(--muted);font-family:var(--mono);
+  margin-bottom:5px;letter-spacing:.04em;text-transform:uppercase}
+.fg input{width:100%;padding:10px 14px;background:var(--bg);border:1px solid var(--border2);
+  border-radius:6px;color:var(--text);font-family:var(--mono);font-size:13px;
+  outline:none;transition:border-color .2s}
+.fg input:focus{border-color:var(--green)}
+
+.auth-btn{width:100%;padding:11px;background:var(--green-bg);border:1px solid var(--green);
+  border-radius:7px;color:var(--green);font-family:var(--mono);font-size:13px;font-weight:600;
+  cursor:pointer;letter-spacing:.06em;transition:all .2s;margin-top:6px}
+.auth-btn:hover{background:var(--green);color:var(--bg)}
+.auth-btn:disabled{opacity:.45;cursor:not-allowed}
+
+.lmsg{margin-top:12px;font-size:12px;font-family:var(--mono);text-align:center;min-height:20px}
+.lmsg.err{color:var(--red)}.lmsg.ok{color:var(--green)}.lmsg.info{color:var(--amber)}
+
+.ok-box{background:var(--green-bg);border:1px solid var(--green);border-radius:8px;
+  padding:20px;text-align:center;margin-top:8px;display:none}
+.ok-icon{font-size:36px;margin-bottom:10px}
+.ok-title{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--green);margin-bottom:6px}
+.ok-text{font-size:12px;color:var(--muted);line-height:1.6}
+
+.err-box{background:var(--red-bg);border:1px solid var(--red);border-radius:8px;
+  padding:20px;text-align:center;margin-top:8px;display:none}
+.err-box-icon{font-size:36px;margin-bottom:10px}
+.err-box-title{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--red);margin-bottom:6px}
+.err-box-text{font-size:12px;color:var(--muted);line-height:1.6}
+
+.back-link{display:block;text-align:center;margin-top:20px;
+  font-family:var(--mono);font-size:11px;color:var(--muted);
+  text-decoration:none;transition:color .15s}
+.back-link:hover{color:var(--green)}
+
+.cursor{display:inline-block;width:7px;height:13px;background:var(--green);
+  animation:blink 1s step-end infinite;vertical-align:middle;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+</style>
+</head>
+<body>
+<div class="card" id="main-card">
+  <!-- Brand -->
+  <div class="brand">
+    <div class="brand-icon">
+      <svg viewBox="0 0 22 22" fill="none">
+        <path d="M11 2L19 6V11C19 15.4 16.1 19.5 11 21C5.9 19.5 3 15.4 3 11V6L11 2Z"
+              stroke="#3fb950" stroke-width="1.5" fill="none"/>
+        <circle cx="11" cy="11" r="3" fill="#3fb950"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-name">SecureNet<span class="cursor"></span></div>
+      <div class="brand-sub">Password Reset</div>
+    </div>
+  </div>
+
+  <!-- Invalid token error box -->
+  <div class="err-box" id="err-box">
+    <div class="err-box-icon">⛔</div>
+    <div class="err-box-title">Invalid or Expired Link</div>
+    <div class="err-box-text">
+      This password reset link is invalid or has expired.<br>
+      Reset links are valid for 15 minutes only.
+    </div>
+  </div>
+
+  <!-- Reset form -->
+  <div id="reset-form">
+    <div class="card-title">Reset Password <span>— choose a new password</span></div>
+    <div class="fg"><label>New Password</label>
+      <input type="password" id="new-pass" placeholder="min. 6 characters"/></div>
+    <div class="fg"><label>Confirm New Password</label>
+      <input type="password" id="new-pass2" placeholder="repeat new password"/></div>
+    <button class="auth-btn" id="reset-btn" onclick="doReset()">UPDATE PASSWORD</button>
+    <div class="lmsg" id="reset-msg"></div>
+  </div>
+
+  <!-- Success box -->
+  <div class="ok-box" id="ok-box">
+    <div class="ok-icon">✅</div>
+    <div class="ok-title">Password Updated!</div>
+    <div class="ok-text">
+      Your password has been changed successfully.<br>
+      You can now log in with your new password.
+    </div>
+  </div>
+
+  <a href="/" class="back-link" id="back-link">← Back to login</a>
+</div>
+
+<script>
+// Extract token from URL
+const params = new URLSearchParams(window.location.search);
+const token  = params.get('token') || '';
+
+if(!token){
+  document.getElementById('reset-form').style.display='none';
+  document.getElementById('err-box').style.display='block';
+}
+
+async function doReset(){
+  const p1  = document.getElementById('new-pass').value.trim();
+  const p2  = document.getElementById('new-pass2').value.trim();
+  const btn = document.getElementById('reset-btn');
+  const msg = document.getElementById('reset-msg');
+
+  if(!p1||!p2){setMsg('Both password fields are required.','err');return;}
+  if(p1!==p2){setMsg('Passwords do not match.','err');return;}
+  if(p1.length<6){setMsg('Password must be at least 6 characters.','err');return;}
+
+  btn.disabled=true;btn.textContent='UPDATING...';setMsg('','');
+  try{
+    const res=await fetch('/api/reset-password',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({token, password:p1})
+    });
+    const data=await res.json();
+    if(data.success){
+      document.getElementById('reset-form').style.display='none';
+      document.getElementById('ok-box').style.display='block';
+      // Auto-redirect after 3s
+      setTimeout(()=>{window.location.href='/';},3000);
+    } else {
+      if(data.message.includes('expired')||data.message.includes('Invalid')){
+        document.getElementById('reset-form').style.display='none';
+        document.getElementById('err-box').style.display='block';
+      } else {
+        setMsg(data.message,'err');
+        btn.disabled=false;btn.textContent='UPDATE PASSWORD';
+      }
+    }
+  }catch(e){
+    setMsg('Server error. Please try again.','err');
+    btn.disabled=false;btn.textContent='UPDATE PASSWORD';
+  }
+}
+
+function setMsg(t,c){
+  const el=document.getElementById('reset-msg');
+  el.textContent=t;el.className='lmsg '+c;
+}
+
+document.getElementById('new-pass2').addEventListener('keydown',e=>{if(e.key==='Enter')doReset();});
+document.getElementById('new-pass').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('new-pass2').focus();});
+</script>
+</body>
+</html>

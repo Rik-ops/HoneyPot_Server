@@ -1,0 +1,5 @@
+timestamp,ip,username,password_hash,classification,layer,result,failed_count,notes
+2026-04-02 11:55:25,127.0.0.1,admin,240be518fabd2724...,ATTACKER,HONEYPOT_SERVER,HONEYPOT_LOGIN,0,attacker authenticated into honeypot
+2026-04-02 11:55:12,127.0.0.1,FW_CODE:adfdssgds,aac9371e1283a8e8...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,0,attacker attempting firewall bypass
+2026-04-02 11:53:44,127.0.0.1,john,5fd8e3949d9cc739...,ATTACKER,HONEYPOT_SERVER,HONEYPOT_LOGIN,0,attacker authenticated into honeypot
+2026-04-02 11:53:21,127.0.0.1,FW_CODE:Abcde,2687f45cd7f4eff7...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,0,attacker attempting firewall bypass

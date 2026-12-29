@@ -1,0 +1,27 @@
+====================================================
+   HONEYPOT THREAT INTELLIGENCE REPORT
+   Generated : 2026-04-02 20:40:30
+====================================================
+
+  ATTACKER IP    : 127.0.0.1
+  SESSION ID     : 8edee3c2
+  SERVICE        : FTP
+  USERNAME TRIED : 
+  THREAT LEVEL   : LOW
+  SECURITY SCORE : 100 / 100
+  IP BLOCKED     : No (whitelisted or already blocked)
+
+--- COMMANDS ATTEMPTED ---
+  > OPTS UTF8 ON
+  > USER
+  > PASS
+
+--- ATTACK CLASSIFICATION ---
+
+--- FIREWALL RULE (auto-applied) ---
+  netsh advfirewall firewall add rule name="HONEYPOT_BLOCK_127-0-0-1" dir=in action=block remoteip=127.0.0.1
+
+--- DEFENSE RECOMMENDATIONS ---
+====================================================
+   APPLY ABOVE TO HARDEN YOUR REAL SERVER
+====================================================

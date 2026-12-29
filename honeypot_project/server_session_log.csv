@@ -1,0 +1,104 @@
+timestamp,ip,username,password_hash,classification,layer,result,failed_count,notes
+2026-04-06 23:16:11,172.27.113.143,gchjgkjggvhy,f0025f41c622a6ea...,ATTACKER,REAL_SERVER,ATTEMPT,3,3 failed attempts | Loc: Unknown Location
+2026-04-06 23:16:09,172.27.113.143,gchjgkjggvhy,f0025f41c622a6ea...,UNKNOWN,REAL_SERVER,ATTEMPT,2,failed attempt #2 | Loc: Unknown Location
+2026-04-06 23:16:06,172.27.113.143,gchjgkjggvhy,f0025f41c622a6ea...,UNKNOWN,REAL_SERVER,ATTEMPT,1,failed attempt #1 | Loc: Unknown Location
+2026-04-05 08:13:02,127.0.0.1,admin,240be518fabd2724...,ATTACKER,HONEYPOT_SERVER,HONEYPOT_LOGIN,3,attacker authenticated into honeypot | Loc: Local Network
+2026-04-05 08:12:47,127.0.0.1,FW_CODE:jhbhcljasdnla,85d0c30f494f9e46...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,3,attacker attempting firewall bypass | Loc: Local Network
+2026-04-05 08:12:45,127.0.0.1,FW_CODE:jhbhcljasdnla,85d0c30f494f9e46...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,3,attacker attempting firewall bypass | Loc: Local Network
+2026-04-05 08:12:43,127.0.0.1,FW_CODE:jhbhcljasdnla,85d0c30f494f9e46...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,3,attacker attempting firewall bypass | Loc: Local Network
+2026-04-05 08:12:35,127.0.0.1,kdjbwkjdnldn,1d1bca832d72bf24...,ATTACKER,REAL_SERVER,ATTEMPT,3,3 failed attempts | Loc: Local Network
+2026-04-05 08:12:34,127.0.0.1,kdjbwkjdnldn,1d1bca832d72bf24...,UNKNOWN,REAL_SERVER,ATTEMPT,2,failed attempt #2 | Loc: Local Network
+2026-04-05 08:12:33,127.0.0.1,kdjbwkjdnldn,1d1bca832d72bf24...,UNKNOWN,REAL_SERVER,ATTEMPT,1,failed attempt #1 | Loc: Local Network
+2026-04-05 08:12:01,127.0.0.1,kucbadljcas,22effa179d38a274...,ATTACKER,HONEYPOT_SERVER,HONEYPOT_LOGIN,3,attacker authenticated into honeypot | Loc: Local Network
+2026-04-05 08:11:50,127.0.0.1,FW_CODE:dlfkjhsfjlek,7a3ffc689be46886...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,3,attacker attempting firewall bypass | Loc: Local Network
+2026-04-05 08:11:40,127.0.0.1,FW_CODE:dlfkjhsfjlek,8cf69f8826539504...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,3,attacker attempting firewall bypass | Loc: Local Network
+2026-04-05 08:11:34,127.0.0.1,FW_CODE:dlfkjhsfjlek,c8a5b295c688f8db...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,3,attacker attempting firewall bypass | Loc: Local Network
+2026-04-05 08:11:25,127.0.0.1,sd8u8fhyoae8hwoif,f43cbb62e46e820b...,ATTACKER,REAL_SERVER,ATTEMPT,3,3 failed attempts | Loc: Local Network
+2026-04-05 08:11:21,127.0.0.1,sd8u8fhyoae8hwoif,a628970cc0b83b76...,UNKNOWN,REAL_SERVER,ATTEMPT,2,failed attempt #2 | Loc: Local Network
+2026-04-05 08:11:17,127.0.0.1,sd8u8fhyoae8hwoif,ebb5552dd65578ae...,UNKNOWN,REAL_SERVER,ATTEMPT,1,failed attempt #1 | Loc: Local Network
+2026-04-05 08:09:27,127.0.0.1,jnsklmfsfms,487ab999a1f3fb49...,ATTACKER,REAL_SERVER,ATTEMPT,0,SQL injection detected | Loc: Local Network
+2026-04-04 21:17:04,127.0.0.1,",jij",88d5434286688c33...,ATTACKER,HONEYPOT_SERVER,HONEYPOT_LOGIN,3,attacker authenticated into honeypot | Loc: Local Network
+2026-04-04 21:16:57,127.0.0.1,FW_CODE:jbjk,2e45dd30483aa93e...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,3,attacker attempting firewall bypass | Loc: Local Network
+2026-04-04 21:16:56,127.0.0.1,FW_CODE:jbjk,2e45dd30483aa93e...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,3,attacker attempting firewall bypass | Loc: Local Network
+2026-04-04 21:16:50,127.0.0.1,jfuygyug,1858680d770260ee...,ATTACKER,REAL_SERVER,ATTEMPT,3,3 failed attempts | Loc: Local Network
+2026-04-04 21:16:48,127.0.0.1,jfuygyug,1858680d770260ee...,UNKNOWN,REAL_SERVER,ATTEMPT,2,failed attempt #2 | Loc: Local Network
+2026-04-04 21:16:46,127.0.0.1,jfuygyug,1858680d770260ee...,UNKNOWN,REAL_SERVER,ATTEMPT,1,failed attempt #1 | Loc: Local Network
+2026-04-04 21:10:47,127.0.0.1,vighiuh,6037e3b7550a5da8...,ATTACKER,HONEYPOT_SERVER,HONEYPOT_LOGIN,3,attacker authenticated into honeypot
+2026-04-04 21:10:38,127.0.0.1,FW_CODE:iygiuhiuhiuhb,bcb26e7ec0f59088...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,3,attacker attempting firewall bypass
+2026-04-04 21:10:33,127.0.0.1,FW_CODE:iygiuhiuhiuhb,efa712b93ba82dc8...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,3,attacker attempting firewall bypass
+2026-04-04 21:10:26,127.0.0.1,jhiuhoh,271326e93ca7fb60...,ATTACKER,REAL_SERVER,ATTEMPT,3,3 failed attempts
+2026-04-04 21:10:24,127.0.0.1,jhiuhoh,271326e93ca7fb60...,UNKNOWN,REAL_SERVER,ATTEMPT,2,failed attempt #2
+2026-04-04 21:10:22,127.0.0.1,jhiuhoh,271326e93ca7fb60...,UNKNOWN,REAL_SERVER,ATTEMPT,1,failed attempt #1
+2026-04-04 20:34:30,127.0.0.1,Soumyajit,d643e8d90793ec41...,ATTACKER,REAL_SERVER,ATTEMPT,3,3 failed attempts
+2026-04-04 20:34:23,127.0.0.1,Soumyajit,b8a938f95dc94927...,UNKNOWN,REAL_SERVER,ATTEMPT,2,failed attempt #2
+2026-04-04 20:34:18,127.0.0.1,Soumyajit,59c1c07e9e8e9833...,UNKNOWN,REAL_SERVER,ATTEMPT,1,failed attempt #1
+2026-04-04 20:32:53,127.0.0.1,vhjavhjajefh,ed12b5cadba6f5d9...,ATTACKER,REAL_SERVER,ATTEMPT,3,3 failed attempts
+2026-04-04 20:32:49,127.0.0.1,vhjavhjajefh,1271b9b4bacc1eb3...,UNKNOWN,REAL_SERVER,ATTEMPT,2,failed attempt #2
+2026-04-04 20:32:45,127.0.0.1,vhjavhjajefhy,1271b9b4bacc1eb3...,UNKNOWN,REAL_SERVER,ATTEMPT,1,failed attempt #1
+2026-04-04 20:26:57,127.0.0.1,admin,240be518fabd2724...,ADMIN,REAL_SERVER,ATTEMPT,0,valid credentials
+2026-04-04 20:26:35,127.0.0.1,Soumyajit,ef797c8118f02dfb...,USER,REAL_SERVER,ATTEMPT,0,csv user login
+2026-04-04 20:24:46,127.0.0.1,gdhtdhtr,051033dd712d343e...,ATTACKER,HONEYPOT_SERVER,HONEYPOT_LOGIN,0,attacker authenticated into honeypot
+2026-04-04 20:24:38,127.0.0.1,FW_CODE:iuwhfwfjoiwrhqidwlkf,ecb36fb8c3362e22...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,0,attacker attempting firewall bypass
+2026-04-04 20:24:20,127.0.0.1,FW_CODE:iuwhfwfjoiwrh,ecb36fb8c3362e22...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,0,attacker attempting firewall bypass
+2026-04-04 20:24:08,127.0.0.1,tatha2005,e7c54838e1632b1b...,ATTACKER,REAL_SERVER,NOT_ME_CLICK,0,clicked NOT ME in password reset email — suspicious actor
+2026-04-04 19:08:58,127.0.0.1,ahuxasnxsnd,7bf15ba85c45f124...,ATTACKER,REAL_SERVER,ATTEMPT,3,3 failed attempts
+2026-04-04 19:08:53,127.0.0.1,ahuxasnxsndd,7bf15ba85c45f124...,UNKNOWN,REAL_SERVER,ATTEMPT,2,failed attempt #2
+2026-04-04 19:08:49,127.0.0.1,ahuxasnxsn,7bf15ba85c45f124...,UNKNOWN,REAL_SERVER,ATTEMPT,1,failed attempt #1
+2026-04-04 19:03:14,127.0.0.1,admin,240be518fabd2724...,ADMIN,REAL_SERVER,ATTEMPT,0,valid credentials
+2026-04-04 19:02:59,127.0.0.1,mhyfjhjgkjhk,71420f4bcbe0eef8...,UNKNOWN,REAL_SERVER,ATTEMPT,1,failed attempt #1
+2026-04-04 17:45:20,127.0.0.1,"ncnhb,jbkjhkjgu",14823adf37209871...,ATTACKER,HONEYPOT_SERVER,HONEYPOT_LOGIN,0,attacker authenticated into honeypot
+2026-04-04 17:45:13,127.0.0.1,FW_CODE:gchggkjhkjhkuhilhil,e9f07019dfcba749...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,0,attacker attempting firewall bypass
+2026-04-04 17:45:05,127.0.0.1,tatha2005,7e8853d84f2350e9...,ATTACKER,REAL_SERVER,NOT_ME_CLICK,0,clicked NOT ME in password reset email — suspicious actor
+2026-04-04 17:43:28,127.0.0.1,"jb,knkln;l",4ce634e32845d48f...,ATTACKER,HONEYPOT_SERVER,HONEYPOT_LOGIN,0,attacker authenticated into honeypot
+2026-04-04 17:43:19,127.0.0.1,"FW_CODE:,hlj;cwflkwwofjpowdj",6fc6390ff18bd66b...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,0,attacker attempting firewall bypass
+2026-04-04 17:43:13,127.0.0.1,"FW_CODE:,hlj;cwflkwwofjpowdj",6fc6390ff18bd66b...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,0,attacker attempting firewall bypass
+2026-04-04 17:43:05,127.0.0.1,tatha2005,f3822a91e8eef27e...,ATTACKER,REAL_SERVER,NOT_ME_CLICK,0,clicked NOT ME in password reset email — suspicious actor
+2026-04-04 17:37:09,127.0.0.1,root,9a990e354cd9648e...,ATTACKER,HONEYPOT_SHELL,SHELL_COMMAND,0,cmd: netstat
+2026-04-04 17:36:51,127.0.0.1,mhgkjhklnklkn,afc749bfbbefdeef...,ATTACKER,HONEYPOT_SERVER,HONEYPOT_LOGIN,0,attacker authenticated into honeypot
+2026-04-04 17:36:43,127.0.0.1,FW_CODE:mfughlhklbhjbgku,91028f729112c4a3...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,0,attacker attempting firewall bypass
+2026-04-04 17:36:37,127.0.0.1,FW_CODE:gfugtiuhgyuhohiujiug,91028f729112c4a3...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,0,attacker attempting firewall bypass
+2026-04-04 17:36:29,127.0.0.1,tatha2005,f00dbd1ab030b446...,ATTACKER,REAL_SERVER,NOT_ME_CLICK,0,clicked NOT ME in password reset email — suspicious actor
+2026-04-04 17:20:18,127.0.0.1,xjgckdfjklafklaef,854096a240848ca1...,ATTACKER,HONEYPOT_SERVER,HONEYPOT_LOGIN,0,attacker authenticated into honeypot
+2026-04-04 17:20:10,127.0.0.1,FW_CODE:hskjffnklasfnadkladj,380ab8c0cc69bca0...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,0,attacker attempting firewall bypass
+2026-04-04 17:20:05,127.0.0.1,FW_CODE:hcxkvjxvnklm;lvkdf;v,380ab8c0cc69bca0...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,0,attacker attempting firewall bypass
+2026-04-04 17:19:51,127.0.0.1,tatha2005,45dccb9b21eae18c...,ATTACKER,REAL_SERVER,NOT_ME_CLICK,0,clicked NOT ME in password reset email — suspicious actor
+2026-04-04 16:39:42,127.0.0.1,tatha2005,6c82029dd0dc8567...,USER,REAL_SERVER,ATTEMPT,0,csv user login
+2026-04-02 23:24:23,127.0.0.1,jhgjfjfgf,89ed3c60aa0cd23e...,UNKNOWN,REAL_SERVER,ATTEMPT,1,failed attempt #1
+2026-04-02 23:15:45,127.0.0.1,admin,240be518fabd2724...,ADMIN,REAL_SERVER,ATTEMPT,0,valid credentials
+2026-04-02 23:15:25,127.0.0.1,admin,240be518fabd2724...,ADMIN,REAL_SERVER,ATTEMPT,0,valid credentials
+2026-04-02 23:14:19,127.0.0.1,admin,b8b8eb83374c0bf3...,ATTACKER,HONEYPOT_SERVER,HONEYPOT_LOGIN,1,attacker authenticated into honeypot
+2026-04-02 23:14:05,127.0.0.1,FW_CODE:idcdwhwiodhwwujekldh,eb48973afaf7360f...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,1,attacker attempting firewall bypass
+2026-04-02 23:13:49,127.0.0.1,FW_CODE:jgkjhshdshufowrfhrwi,aaf092814f68277d...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,1,attacker attempting firewall bypass
+2026-04-02 23:13:35,127.0.0.1,hgvkjkjg,ab9a30c086cfd13b...,UNKNOWN,REAL_SERVER,ATTEMPT,1,failed attempt #1
+2026-04-02 23:13:21,127.0.0.1,john,5fd8e3949d9cc739...,USER,REAL_SERVER,ATTEMPT,0,valid credentials
+2026-04-02 23:12:27,127.0.0.1,admin,240be518fabd2724...,ADMIN,REAL_SERVER,ATTEMPT,0,valid credentials
+2026-04-02 22:08:50,127.0.0.1,khjbkjnklnln,83917ddeac6d433a...,ATTACKER,HONEYPOT_SERVER,HONEYPOT_LOGIN,1,attacker authenticated into honeypot
+2026-04-02 22:08:41,127.0.0.1,FW_CODE:kjbkjbkvjvgjggkj,88cb1d5ed0bbb237...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,1,attacker attempting firewall bypass
+2026-04-02 22:08:36,127.0.0.1,FW_CODE:kjbkjbkvjv,88cb1d5ed0bbb237...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,1,attacker attempting firewall bypass
+2026-04-02 22:08:27,127.0.0.1,hjkjbkjggjhbhjv,abcf1d9a76ac8d2d...,UNKNOWN,REAL_SERVER,ATTEMPT,1,failed attempt #1
+2026-04-02 22:04:12,127.0.0.1,FW_CODE:ggsshshsgdhdhfdff,b6783f47013a3969...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,1,attacker attempting firewall bypass
+2026-04-02 22:03:50,127.0.0.1,FW_CODE:hgjgjhjhkghh,9dbf856a8b17bc56...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,1,attacker attempting firewall bypass
+2026-04-02 22:03:41,127.0.0.1,fjfjfhfjh,b29fc4e7f140d474...,UNKNOWN,REAL_SERVER,ATTEMPT,1,failed attempt #1
+2026-04-02 22:01:42,127.0.0.1,gvhjkjblnlknh,dccf4c1fe89e36fa...,ATTACKER,HONEYPOT_SERVER,HONEYPOT_LOGIN,1,attacker authenticated into honeypot
+2026-04-02 22:01:34,127.0.0.1,FW_CODE:vjgkgkhkjlgkgb,24afba77a21dce89...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,1,attacker attempting firewall bypass
+2026-04-02 22:01:25,127.0.0.1,ghdghfjhgkg,430d7e4a31a995b8...,UNKNOWN,REAL_SERVER,ATTEMPT,1,failed attempt #1
+2026-04-02 21:56:56,127.0.0.1,admin,240be518fabd2724...,ADMIN,REAL_SERVER,ATTEMPT,0,valid credentials
+2026-04-02 21:32:34,127.0.0.1,FW_CODE:dyufyufygiugigiii,9bca6edf8f50827e...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,1,attacker attempting firewall bypass
+2026-04-02 21:31:39,127.0.0.1,dgdghdhdd,f5592c35d872a680...,UNKNOWN,REAL_SERVER,ATTEMPT,1,failed attempt #1
+2026-04-02 21:30:41,127.0.0.1,FW_CODE:fdyfjfhdhfjhf,244a640a32bfa80d...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,1,attacker attempting firewall bypass
+2026-04-02 21:30:32,127.0.0.1,fhfhjfjf,7cee552110e06287...,UNKNOWN,REAL_SERVER,ATTEMPT,1,failed attempt #1
+2026-04-02 21:25:20,127.0.0.1,FW_CODE:hjakdshkldshflahlaha,d9bdd09cd95ac623...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,1,attacker attempting firewall bypass
+2026-04-02 21:25:11,127.0.0.1,gcjascgdcak,5b04cc45cfba08f1...,UNKNOWN,REAL_SERVER,ATTEMPT,1,failed attempt #1
+2026-04-02 21:07:34,127.0.0.1,FW_CODE:Network Access Code,7f80e7bf29029e12...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,2,attacker attempting firewall bypass
+2026-04-02 21:07:21,127.0.0.1,"s,fmsfs",8daacf945e9b7570...,UNKNOWN,REAL_SERVER,ATTEMPT,2,failed attempt #2
+2026-04-02 21:00:24,127.0.0.1,FW_CODE:fsgdrshdrhdrhdrh,0f45a7b1c0a66225...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,1,attacker attempting firewall bypass
+2026-04-02 21:00:14,127.0.0.1,dgfxgfg,6bb7c49af0e11095...,UNKNOWN,REAL_SERVER,ATTEMPT,1,failed attempt #1
+2026-04-02 20:54:17,127.0.0.1,admin,240be518fabd2724...,ADMIN,REAL_SERVER,ATTEMPT,0,valid credentials
+2026-04-02 20:52:47,127.0.0.1,FW_CODE:jfkjeshflewfewkjf,5849f1f6725eaa81...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,3,attacker attempting firewall bypass
+2026-04-02 20:52:40,127.0.0.1,jhdkjdbfkjdsfbes,1832cc6a4db741c0...,ATTACKER,REAL_SERVER,ATTEMPT,3,3 failed attempts
+2026-04-02 20:51:21,127.0.0.1,FW_CODE:gfsgbsdsgbsgdfsgg,d9a7c9bf1842bd48...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,2,attacker attempting firewall bypass
+2026-04-02 20:51:11,127.0.0.1,dgfdgdff,3aee4277af17f24a...,UNKNOWN,REAL_SERVER,ATTEMPT,2,failed attempt #2
+2026-04-02 20:45:31,127.0.0.1,FW_CODE:ngfgngfngfnf,4075b94ef7895e8e...,ATTACKER,FAKE_FIREWALL,BYPASS_ATTEMPT,1,attacker attempting firewall bypass
+2026-04-02 20:45:24,127.0.0.1,dfsdgssgg,c6d44399650fcaa1...,UNKNOWN,REAL_SERVER,ATTEMPT,1,failed attempt #1
+2026-04-02 20:45:11,127.0.0.1,john,5fd8e3949d9cc739...,USER,REAL_SERVER,ATTEMPT,0,valid credentials
+2026-04-02 20:43:28,127.0.0.1,admin,240be518fabd2724...,ADMIN,REAL_SERVER,ATTEMPT,0,valid credentials

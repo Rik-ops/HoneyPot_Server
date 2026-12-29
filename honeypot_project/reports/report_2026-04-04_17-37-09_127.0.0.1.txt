@@ -1,0 +1,29 @@
+====================================================
+   HONEYPOT THREAT INTELLIGENCE REPORT
+   Generated : 2026-04-04 17:37:09
+====================================================
+
+  ATTACKER IP    : 127.0.0.1
+  SESSION ID     : WEB1
+  SERVICE        : WEB_SHELL
+  USERNAME TRIED : root
+  THREAT LEVEL   : MEDIUM
+  SECURITY SCORE : 85 / 100
+  IP BLOCKED     : No (whitelisted or already blocked)
+
+--- COMMANDS ATTEMPTED ---
+  > netstat
+
+--- ATTACK CLASSIFICATION ---
+  [MEDIUM]  Reconnaissance
+
+--- FIREWALL RULE (auto-applied) ---
+  netsh advfirewall firewall add rule name="HONEYPOT_BLOCK_127-0-0-1" dir=in action=block remoteip=127.0.0.1
+
+--- DEFENSE RECOMMENDATIONS ---
+  1. [Reconnaissance]
+     Hide system info from unprivileged users. Restrict /proc access with hidepid=2.
+
+====================================================
+   APPLY ABOVE TO HARDEN YOUR REAL SERVER
+====================================================
